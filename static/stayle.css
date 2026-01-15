@@ -1,0 +1,245 @@
+:root {
+  --tomato-stem: #1b4d3e;
+  --tomato-leaf: #27ae60;
+  --bg-light: #f4f7f5;
+  --accent-lime: #d4e157;
+  --dark-green: #143a2f;
+}
+
+body {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  background-color: var(--bg-light);
+  color: var(--tomato-stem);
+  scroll-behavior: smooth;
+}
+
+/* Full Screen Sections */
+section {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 100px 0;
+}
+
+/* Navbar & Footer Color Match */
+.bg-forest {
+  background: var(--tomato-stem) !important;
+}
+
+.navbar-custom {
+  background: rgba(27, 77, 62, 0.95) !important;
+  backdrop-filter: blur(10px);
+  border-bottom: 3px solid var(--accent-lime);
+  padding: 15px 0;
+}
+
+/* Hero */
+.hero-section {
+  background: linear-gradient(
+    135deg,
+    var(--tomato-stem) 0%,
+    var(--dark-green) 100%
+  );
+  color: white;
+  border-radius: 0 0 50px 50px;
+}
+
+/* Kategori Klasifikasi - No Details Needed */
+.info-card {
+  background: white;
+  border-radius: 20px;
+  border: none;
+  height: 100%;
+  padding: 2rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+  transition: transform 0.3s ease;
+}
+.info-card:hover {
+  transform: translateY(-10px);
+}
+.icon-box {
+  width: 60px;
+  height: 60px;
+  border-radius: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+/* Tech Section */
+.tech-badge {
+  background: white;
+  padding: 20px;
+  border-radius: 20px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+  text-align: center;
+  border-bottom: 4px solid var(--accent-lime);
+}
+.tech-badge img {
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+}
+
+/* UI Diagnosa */
+.border-dashed {
+  border: 2px dashed var(--tomato-leaf);
+  background: #f0fdf4;
+  border-radius: 25px;
+}
+.preview-img-container {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 20px;
+}
+.btn-tomato {
+  background: var(--accent-lime);
+  color: var(--tomato-stem);
+  font-weight: 800;
+  border-radius: 50px;
+  padding: 15px 35px;
+  border: none;
+  transition: 0.3s;
+}
+.btn-tomato:hover {
+  background: white;
+  color: var(--tomato-stem);
+  transform: scale(1.05);
+}
+
+/* Tombol hero */
+.hero-btn {
+  padding: 14px 32px;
+  font-size: 1rem;
+  border-radius: 50px;
+}
+
+/* Animasi Lottie */
+.lottie-hero {
+  width: 500px;
+  height: 500px;
+  transform: translate(70px, -30px);
+}
+
+/* Mobile aman */
+@media (max-width: 768px) {
+  .lottie-hero {
+    width: 300px;
+    height: 300px;
+    transform: translateY(0);
+  }
+}
+
+/* Footer Styling */
+footer {
+  background: var(--tomato-stem);
+  color: rgba(255, 255, 255, 0.8);
+}
+footer h5 {
+  color: var(--accent-lime);
+  font-weight: 700;
+}
+footer .nav-link {
+  color: rgba(255, 255, 255, 0.7) !important;
+  padding: 0;
+  margin-bottom: 10px;
+}
+footer .nav-link:hover {
+  color: var(--accent-lime) !important;
+}
+
+/* === GENERAL === */
+section {
+  padding: 80px 0;
+}
+
+/* === INFO CARD (PENYAKIT) === */
+.info-card {
+  background: #ffffff;
+  padding: 28px;
+  border-radius: 18px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+  text-align: center;
+  height: 100%;
+}
+
+.info-card:hover {
+  transform: translateY(-6px);
+}
+
+.icon-box {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 16px;
+}
+
+/* === TECHNOLOGY === */
+.tech-badge {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+.tech-badge img {
+  width: 60px;
+  height: 60px;
+}
+
+/* === DIAGNOSA === */
+.border-dashed {
+  border: 2px dashed #d1d5db;
+  border-radius: 16px;
+}
+
+.preview-img-container {
+  width: 100%;
+  height: 260px;
+  object-fit: contain;
+  border-radius: 14px;
+  background: #f8f9fa;
+}
+
+.border-dashed {
+  border: 2px dashed #ced4da;
+  border-radius: 16px;
+}
+
+.diagnosis-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.diagnosis-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
+}
+
+/* === BUTTON === */
+.hero-btn {
+  padding: 14px 32px;
+  font-size: 1rem;
+  border-radius: 50px;
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 768px) {
+  section {
+    padding: 60px 0;
+  }
+}
+
+.diagnosis-card {
+  min-height: 520px;
+}
+
+.border-dashed {
+  border: 2px dashed #cce5d8;
+  border-radius: 20px;
+}

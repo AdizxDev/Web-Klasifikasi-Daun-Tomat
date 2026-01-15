@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sistem Klasifikasi Penyakit Daun Tomat</title>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+
+    <link rel="stylesheet" href="/static/stayle.css" />
+
+    <script>
+      const uploadForm = document.getElementById("uploadForm");
+      const resultArea = document.getElementById("resultArea");
+
+      uploadForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        const formData = new FormData(uploadForm);
+
+        fetch("/predict", {
+          method: "POST",
+          body: formData,
+          headers: {
+            "X-Requested-With": "XMLHttpRequest",
+          },
+        })
+          .then((res) => res.json())
+          .then((data) => {
+            resultArea.innerHTML = `
+      <img src="${data.image_path}" class="preview-img-container shadow mb-3">
+
+      <h5 class="fw-bold text-success mb-2">
+        Status: ${data.prediction}
+      </h5>
+
+      <p class="fw-bold text-muted">
+        Tingkat Keyakinan: ${data.confidence}%
+      </p>
+
+      <p class="text-muted mt-3">
+        ${data.description}
+      </p>
+
+      <button
+        class="btn btn-outline-danger w-100 fw-bold mt-4"
+        onclick="deleteImage('${data.image_path}')">
+        Hapus Gambar
+      </button>
+    `;
+          })
+          .catch((err) => {
+            console.error(err);
+            alert("Gagal menganalisis gambar");
+          });
+      });
+
+      function deleteImage(imagePath) {
+        const formData = new FormData();
+        formData.append("image_path", imagePath);
+
+        fetch("/delete", {
+          method: "POST",
+          body: formData,
+        }).then(() => {
+          resultArea.innerHTML = `
+      <img
+        src="https://via.placeholder.com/500x300?text=Hasil+Analisis"
+        class="preview-img-container shadow mb-4"
+      />
+      <p class="text-muted">
+        Gambar berhasil dihapus.
+      </p>
+    `;
+        });
+      }
+    </script>
+  </head>
+
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-custom fixed-top">
+      <div class="container">
+        <a class="navbar-brand fw-bold text-white" href="#hero"
+          >🌿 Tomato Leaf AI
+        </a>
+        <button
+          class="navbar-toggler border-0"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <i class="bi bi-list text-white fs-1"></i>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto text-center mt-3 mt-lg-0">
+            <li class="nav-item">
+              <a class="nav-link text-white px-3" href="#hero">Beranda</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-white px-3" href="#penyakit">Kategori</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-white px-3" href="#teknologi"
+                >Teknologi</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-white px-3" href="#diagnosa">Scan Daun</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero-section">
+      <div class="container">
+        <div class="row align-items-center">
+          <!-- TEKS KIRI -->
+          <div class="col-md-6 d-flex align-items-center">
+            <div>
+              <span class="badge bg-success mb-3 px-3 py-2 rounded-pill">
+                Smart Farming 4.0
+              </span>
+
+              <h1 class="display-3 fw-bold mb-4">Solusi Cerdas Petani Tomat</h1>
+
+              <p class="lead mb-4 opacity-75 text-justify">
+                Sistem berbasis Artificial Intelligence (AI) yang dirancang
+                untuk mendeteksi penyakit daun tomat secara cepat dan akurat
+                melalui analisis citra digital. Sistem ini membantu petani dan
+                praktisi pertanian dalam melakukan deteksi dini, menjaga
+                kesehatan tanaman, serta mengurangi risiko kerugian akibat
+                penyakit tanaman.
+              </p>
+
+              <div class="d-flex gap-3 mt-4">
+                <a href="#diagnosa" class="btn btn-tomato hero-btn shadow-lg">
+                  Mulai Analisis
+                </a>
+                <a href="#penyakit" class="btn btn-outline-light hero-btn">
+                  Pelajari Penyakit
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- ANIMASI KANAN -->
+          <div
+            class="col-md-6 d-flex align-items-center justify-content-center"
+          >
+            <lottie-player
+              src="/static/lottie/daun.json"
+              background="transparent"
+              speed="1"
+              class="lottie-hero"
+              loop
+              autoplay
+            ></lottie-player>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kategori Penyakit -->
+    <section id="penyakit" class="py-5">
+      <div class="container">
+        <div class="text-center mb-5">
+          <h2 class="fw-bold display-5">Kategori Klasifikasi</h2>
+          <p class="text-muted mx-auto" style="max-width: 600px">
+            Kenali gejala penyakit pada daun tomat sejak dini untuk memastikan
+            hasil panen selalu besar.
+          </p>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-3">
+            <div class="info-card border-bottom border-4 border-danger">
+              <div class="icon-box bg-danger bg-opacity-10 text-danger fs-2">
+                <i class="bi bi-bug"></i>
+              </div>
+              <h5 class="fw-bold">Bacterial Spot</h5>
+              <p class="small text-muted">
+                Disebabkan bakteri <i>Xanthomonas</i>. Muncul bercak hitam kecil
+                berair yang seringkali dikelilingi halo kuning.
+              </p>
+
+              <ul class="list-unstyled small mb-0">
+                <li class="mb-1">🌡️ <b>Kondisi:</b> Suhu 24–30°C</li>
+                <li class="mb-1">🦠 <b>Gejala:</b> Bercak pada buah</li>
+                <li class="text-danger fw-bold mt-2">⚠️ Sangat Menular</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-3">
+            <div class="info-card border-bottom border-4 border-warning">
+              <div class="icon-box bg-warning bg-opacity-10 text-warning fs-2">
+                <i class="bi bi-virus"></i>
+              </div>
+              <h5 class="fw-bold">Early Blight</h5>
+              <p class="small text-muted">
+                Jamur <i>Alternaria solani</i>. Menyerang daun tua terlebih
+                dahulu dengan pola melingkar seperti target panah.
+              </p>
+
+              <ul class="list-unstyled small mb-0">
+                <li class="mb-1">💧 <b>Kondisi:</b> Lembap tinggi</li>
+                <li class="mb-1">🎯 <b>Gejala:</b> Cincin melingkar</li>
+                <li class="text-warning fw-bold mt-2">🍂 Daun Gugur Dini</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-3">
+            <div class="info-card border-bottom border-4 border-dark">
+              <div class="icon-box bg-dark bg-opacity-10 text-dark fs-2">
+                <i class="bi bi-cloud-lightning-rain"></i>
+              </div>
+              <h5 class="fw-bold">Late Blight</h5>
+              <p class="small text-muted">
+                Akibat <i>Phytophthora infestans</i>. Daun tampak melepuh dan
+                membusuk dengan sangat cepat.
+              </p>
+
+              <ul class="list-unstyled small mb-0">
+                <li class="mb-1">🌬️ <b>Penyebaran:</b> Lewat Angin</li>
+                <li class="mb-1">🤢 <b>Gejala:</b> Bau busuk khas</li>
+                <li class="text-danger fw-bold mt-2">❌ Risiko Gagal Panen</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-3">
+            <div class="info-card border-bottom border-4 border-success">
+              <div class="icon-box bg-success bg-opacity-10 text-success fs-2">
+                <i class="bi bi-shield-check"></i>
+              </div>
+              <h5 class="fw-bold">Healthy</h5>
+              <p class="small text-muted">
+                Tanaman menunjukkan pertumbuhan optimal. Daun hijau segar merata
+                tanpa adanya bintik penyakit.
+              </p>
+
+              <ul class="list-unstyled small mb-0">
+                <li class="mb-1">🌱 <b>Status:</b> Nutrisi Optimal</li>
+                <li class="mb-1">📈 <b>Hasil:</b> Produksi Tinggi</li>
+                <li class="text-success fw-bold mt-2">🌿 Tanaman Sehat</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Teknologi -->
+    <section id="teknologi" class="bg-light py-5">
+      <div class="container">
+        <div class="text-center mb-5">
+          <h2 class="fw-bold display-5">Teknologi di Balik Sistem</h2>
+          <div
+            class="mx-auto bg-success mt-2"
+            style="width: 60px; height: 4px; border-radius: 2px"
+          ></div>
+          <p class="text-muted mt-3">
+            Sinergi teknologi modern untuk menghadirkan deteksi yang akurat.
+          </p>
+        </div>
+
+        <div class="row g-4 justify-content-center">
+          <div class="col-6 col-md-4 col-lg-2">
+            <div class="tech-badge h-100">
+              <img
+                src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg"
+                alt="Python"
+              />
+              <h6 class="fw-bold mt-3">Python</h6>
+              <p class="text-muted" style="font-size: 0.75rem">
+                Digunakan untuk pemrosesan citra digital dan manipulasi data
+                array gambar.
+              </p>
+            </div>
+          </div>
+
+          <div class="col-6 col-md-4 col-lg-2">
+            <div class="tech-badge h-100">
+              <img
+                src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tensorflow/tensorflow-original.svg"
+                alt="TensorFlow"
+              />
+              <h6 class="fw-bold mt-3">TensorFlow</h6>
+              <p class="text-muted" style="font-size: 0.75rem">
+                <i>Library</i> utama untuk menjalankan model Deep Learning (CNN)
+                dalam klasifikasi.
+              </p>
+            </div>
+          </div>
+
+          <div class="col-6 col-md-4 col-lg-2">
+            <div class="tech-badge h-100">
+              <img
+                src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flask/flask-original.svg"
+                alt="Flask"
+              />
+              <h6 class="fw-bold mt-3">Flask</h6>
+              <p class="text-muted" style="font-size: 0.75rem">
+                Menghubungkan model AI dengan antarmuka web melalui REST API
+                yang ringan.
+              </p>
+            </div>
+          </div>
+
+          <div class="col-6 col-md-4 col-lg-2">
+            <div class="tech-badge h-100">
+              <img
+                src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg"
+                alt="Bootstrap"
+              />
+              <h6 class="fw-bold mt-3">Bootstrap 5</h6>
+              <p class="text-muted" style="font-size: 0.75rem">
+                Memastikan tampilan sistem tetap rapi dan responsif di berbagai
+                perangkat.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Diagnosa -->
+    <section id="diagnosa" class="py-5">
+      <div class="container">
+        <!-- Judul -->
+        <div class="text-center mb-5">
+          <h2 class="fw-bold display-5 mb-3">
+            Analisis & Identifikasi Daun Tomat
+          </h2>
+          <p class="text-muted col-lg-8 mx-auto">
+            Analisis penyakit daun tomat melalui unggahan gambar atau deteksi
+            realtime menggunakan kamera berbasis
+            <b>Artificial Intelligence</b>.
+          </p>
+        </div>
+
+        <div class="row g-5 align-items-stretch">
+          <!-- ================= UPLOAD + WEBCAM (SATU KOLOM) ================= -->
+          <div class="col-lg-6">
+            <div
+              class="p-4 p-md-5 bg-white shadow-lg rounded-4 h-100 diagnosis-card"
+            >
+              <!-- UPLOAD -->
+              <h4 class="fw-bold mb-3 text-center">Upload Gambar Daun</h4>
+
+              <form
+                id="uploadForm"
+                action="/predict"
+                method="POST"
+                enctype="multipart/form-data"
+              >
+                <input
+                  type="file"
+                  name="image"
+                  class="form-control mb-3"
+                  required
+                />
+
+                <button type="submit" class="btn btn-success w-100">
+                  🔍 Analisis
+                </button>
+              </form>
+
+              <hr class="my-4" />
+
+              <!-- WEBCAM -->
+              <h4 class="fw-bold mb-3 text-center">
+                Deteksi Realtime (Webcam)
+              </h4>
+
+              <div class="text-center">
+                <img
+                  src="{{ url_for('video_feed') }}"
+                  class="preview-img-container shadow mb-2"
+                  alt="Webcam Stream"
+                />
+                <p class="text-muted small">
+                  Arahkan daun tomat ke kamera untuk analisis secara langsung.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- ================= HASIL IDENTIFIKASI ================= -->
+          <div class="col-lg-6">
+            <div
+              class="p-4 p-md-5 bg-white shadow-lg rounded-4 h-100 diagnosis-card border-top border-4 border-success"
+            >
+              <h4 class="fw-bold mb-4 text-center">
+                Hasil Identifikasi Penyakit
+              </h4>
+
+              <!-- AREA HASIL (DINAMIS) -->
+              <div class="text-center" id="resultArea">
+                {% if image_path %}
+                <img
+                  src="{{ image_path }}"
+                  alt="Hasil Analisis Daun"
+                  class="preview-img-container shadow mb-3"
+                  id="resultImage"
+                />
+
+                <h5 class="fw-bold text-success mb-2" id="resultLabel">
+                  Status: {{ prediction }}
+                </h5>
+
+                <p class="fw-bold text-muted" id="resultConfidence">
+                  Tingkat Keyakinan: {{ confidence }}%
+                </p>
+
+                {% if description %}
+                <p class="text-muted mt-3" id="resultDescription">
+                  {{ description }}
+                </p>
+                {% endif %}
+
+                <!-- TOMBOL HAPUS -->
+                <button
+                  class="btn btn-outline-danger w-100 fw-bold mt-4"
+                  onclick="deleteImage('{{ image_path }}')"
+                >
+                  Hapus Gambar
+                </button>
+
+                {% else %}
+                <img
+                  src="https://via.placeholder.com/500x300?text=Hasil+Analisis"
+                  class="preview-img-container shadow mb-4"
+                  id="resultImage"
+                />
+                <p class="text-muted" id="resultLabel">
+                  Belum ada gambar yang dianalisis.
+                </p>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer-full pt-5 pb-4">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-4 mb-4">
+            <h5 class="mb-3 fs-4">🌿 Tomato Leaf AI</h5>
+            <p class="opacity-75">
+              Sistem cerdas berbasis Deep Learning untuk membantu petani
+              mendeteksi penyakit tanaman secara akurat dan cepat. Dibuat dengan
+              dedikasi untuk ketahanan pangan nasional.
+            </p>
+            <div class="mt-4">
+              <a href="#" class="text-white me-3 fs-4"
+                ><i class="bi bi-instagram"></i
+              ></a>
+              <a href="#" class="text-white me-3 fs-4"
+                ><i class="bi bi-github"></i
+              ></a>
+              <a href="#" class="text-white fs-4"
+                ><i class="bi bi-linkedin"></i
+              ></a>
+            </div>
+          </div>
+          <div class="col-6 col-md-2 mb-4">
+            <h5>Navigasi</h5>
+            <ul class="nav flex-column">
+              <li class="nav-item">
+                <a href="#hero" class="nav-link">Home</a>
+              </li>
+              <li class="nav-item">
+                <a href="#penyakit" class="nav-link">Kategori</a>
+              </li>
+              <li class="nav-item">
+                <a href="#teknologi" class="nav-link">Teknologi</a>
+              </li>
+              <li class="nav-item">
+                <a href="#diagnosa" class="nav-link">Scan AI</a>
+              </li>
+            </ul>
+          </div>
+          <div class="col-6 col-md-2 mb-4">
+            <h5>Teknologi Utama</h5>
+            <ul class="nav flex-column">
+              <li class="nav-item">
+                <span class="nav-link">TensorFlow 2.x</span>
+              </li>
+              <li class="nav-item">
+                <span class="nav-link">MobileNetV2 Model</span>
+              </li>
+              <li class="nav-item">
+                <span class="nav-link">Flask Python</span>
+              </li>
+              <li class="nav-item"><span class="nav-link">OpenCV</span></li>
+            </ul>
+          </div>
+          <div class="col-md-4 mb-4">
+            <h5>Berlangganan Tips</h5>
+            <p class="small opacity-75">
+              Dapatkan update terbaru seputar tips perawatan tanaman tomat.
+            </p>
+            <div class="input-group mb-3">
+              <input
+                type="text"
+                class="form-control rounded-start-pill border-0"
+                placeholder="Email Anda"
+              />
+              <button
+                class="btn btn-tomato rounded-end-pill px-4"
+                type="button"
+              >
+                Kirim
+              </button>
+            </div>
+          </div>
+        </div>
+        <hr class="mt-4 mb-4 opacity-25" />
+        <div class="row align-items-center">
+          <div class="col-md-12 text-center">
+            <p class="small mb-0">
+              &copy; 2025 Klasifikasi Penyakit Daun Tomat. Dikembangkan untuk
+              Pertanian Indonesia.
+            </p>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Script js -->
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const uploadForm = document.getElementById("uploadForm");
+        const resultArea = document.getElementById("resultArea");
+
+        uploadForm.addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          const formData = new FormData(uploadForm);
+
+          fetch("/predict", {
+            method: "POST",
+            body: formData,
+            headers: {
+              "X-Requested-With": "XMLHttpRequest",
+            },
+          })
+            .then((res) => res.json())
+            .then((data) => {
+              resultArea.innerHTML = `
+          <img src="${data.image_path}" class="preview-img-container shadow mb-3">
+
+          <h5 class="fw-bold text-success mb-2">
+            Status: ${data.prediction}
+          </h5>
+
+          <p class="fw-bold text-muted">
+            Tingkat Keyakinan: ${data.confidence}%
+          </p>
+
+          <p class="text-muted mt-3">
+            ${data.description}
+          </p>
+
+          <button
+            class="btn btn-outline-danger w-100 fw-bold mt-4"
+            onclick="deleteImage('${data.image_path}')">
+            Hapus Gambar
+          </button>
+        `;
+            })
+            .catch((err) => {
+              console.error(err);
+              alert("Gagal menganalisis gambar");
+            });
+        });
+
+        window.deleteImage = function (imagePath) {
+          const formData = new FormData();
+          formData.append("image_path", imagePath);
+
+          fetch("/delete", {
+            method: "POST",
+            body: formData,
+          }).then(() => {
+            resultArea.innerHTML = `
+        <img
+          src="https://via.placeholder.com/500x300?text=Hasil+Analisis"
+          class="preview-img-container shadow mb-4"
+        />
+        <p class="text-muted">
+          Gambar berhasil dihapus.
+        </p>
+      `;
+          });
+        };
+      });
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>
